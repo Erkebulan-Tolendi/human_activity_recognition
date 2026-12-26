@@ -1,0 +1,4 @@
+model,test_acc,macro_f1,fall_recall
+RandomForest,0.573,0.567,0.7
+SVM,0.533,0.524,0.567
+XGBoost,0.56,0.557,0.6

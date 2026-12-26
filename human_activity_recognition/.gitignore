@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Data and weights are re-created by the scripts (see README)
+data/raw/
+data/processed/
+experiments/checkpoints/
+experiments/results/*.log
+*.pt
+*.pth
+*.npy
+*.joblib

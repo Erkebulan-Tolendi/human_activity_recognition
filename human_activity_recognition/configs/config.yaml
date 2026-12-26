@@ -1,0 +1,53 @@
+# Single source of truth for every experiment. Paths are relative to the project root.
+seed: 42
+classes: [walk, run, sit, jump, fall_floor]
+fall_class: fall_floor
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  results: experiments/results
+  figures: experiments/figures
+  checkpoints: experiments/checkpoints
+
+dataset:
+  video_repo: MichiganNLP/hmdb          # the original notebook's source (4.2 GB zip, read partially)
+  video_archive: hmdb51_org.zip
+  official_splits_archive: test_train_splits.zip
+  split_repo: Sina272/hmdb51-v3         # train/test metadata used by the original notebook
+  official_split: 1
+  expected_train_per_class: 70
+  expected_test_per_class: 30
+
+validation:
+  n_folds: 5          # StratifiedGroupKFold on the 350 official training clips
+  holdout_fold: 0     # this fold is the validation set for the deep models
+
+features:
+  flow_size: [160, 120]   # (width, height)
+  n_pairs: 16
+  moving_threshold: 1.0   # px/frame of residual motion that counts as "moving"
+
+clips:
+  cached_frames: 32       # uniformly spaced frames stored per video
+  num_frames: 16          # frames given to a network
+  size_2d: [240, 320]     # (height, width) cached for the 2D CNNs
+  crop_2d: 224
+  size_3d: [128, 171]
+  crop_3d: 112
+
+training:
+  max_epochs: 60          # models on cached features
+  patience: 12
+  batch_size: 16
+  weight_decay: 0.0001
+  scheduler_factor: 0.5
+  scheduler_patience: 4
+  hidden_size: 128
+  dropout: 0.5
+  finetune_epochs: 20     # end-to-end models
+  finetune_patience: 6
+  finetune_batch_size: 8
+  scratch_epochs: 40
+  cached_views: 6         # augmented views per clip for the R3D-18 'last stage' runs
+  final_seeds: [42, 43, 44]

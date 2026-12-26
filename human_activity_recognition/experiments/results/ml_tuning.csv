@@ -1,0 +1,7 @@
+model,features,cv_macro_f1,cv_macro_f1_std,cv_accuracy,train_macro_f1,n_configs,params
+RandomForest,base,0.3419983118950451,0.12481465444076047,0.3541063258282062,1.0,36,"{'model__max_depth': None, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 1, 'select__k': 'all'}"
+RandomForest,extended,0.42877230391925947,0.08896745677121388,0.44912894654572,1.0,36,"{'model__max_depth': 8, 'model__max_features': 0.5, 'model__min_samples_leaf': 1, 'select__k': 'all'}"
+SVM,base,0.3699585723441851,0.12077815262179063,0.39490043711321343,0.5299280284033017,60,"{'model__C': 30, 'model__gamma': 0.01, 'model__kernel': 'rbf', 'select__k': 15}"
+SVM,extended,0.4422282078477105,0.0906039633278376,0.4674343166488127,0.5840521687755016,60,"{'model__C': 3, 'model__gamma': 0.003, 'model__kernel': 'rbf', 'select__k': 'all'}"
+XGBoost,base,0.3442640608441988,0.11540980362747542,0.3587600860664788,0.9714490638860275,32,"{'model__colsample_bytree': 0.5, 'model__learning_rate': 0.03, 'model__max_depth': 4, 'model__n_estimators': 300, 'model__reg_lambda': 10, 'model__subsample': 0.7, 'select__k': 'all'}"
+XGBoost,extended,0.4669305840942897,0.08452278911912411,0.47712207842911764,1.0,32,"{'model__colsample_bytree': 0.5, 'model__learning_rate': 0.1, 'model__max_depth': 2, 'model__n_estimators': 300, 'model__reg_lambda': 10, 'model__subsample': 0.7, 'select__k': 'all'}"

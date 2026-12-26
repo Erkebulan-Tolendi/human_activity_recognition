@@ -1,0 +1,22 @@
+# Tested with Python 3.14 on macOS (Apple M1 Pro). PyTorch picks CUDA, MPS or CPU automatically.
+torch==2.16.0
+torchvision==0.29.2
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+xgboost==3.5.0
+joblib==1.6.0
+opencv-python-headless==5.1.0.95
+matplotlib==3.11.2
+seaborn==0.13.2
+PyYAML==6.0.5
+huggingface_hub==2.8.0
+
+# notebooks, reports, tests
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+python-docx==1.2.0
+python-pptx==1.0.2
+pytest==9.2.0
