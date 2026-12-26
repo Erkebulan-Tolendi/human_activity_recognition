@@ -6,7 +6,26 @@ Team: Maratuly Yersultan (leader), Tolendi Erkebulan
 
 @@RESULTS@@
 
-## Quick start
+## The website
+
+**Mac:** double-click `start.command`. **Windows:** double-click `start.bat`. **Terminal:** `./start.sh`
+
+The browser opens by itself at http://localhost:8000. The first start installs the Python packages and takes a few minutes. Later starts take about ten seconds. You need Python 3.11 or newer; nothing has to be activated, trained or built by hand. Stop the site with Ctrl+C or by closing the window.
+
+If macOS refuses to open `start.command`, right-click it and choose *Open*.
+
+* **Live Recognition:** press *Start Camera*, allow the camera and stand so that your whole body is visible. The first answer appears after about three seconds.
+* **Video Analysis:** drop an MP4, MOV, AVI or WebM file (up to 120 seconds). Longer videos are split into segments of 2.5 seconds.
+* **Model:** how the network works and its real results, read from `experiments/results/`.
+* **History:** results of this browser tab. Videos are never kept.
+
+**Phones and other computers in the same Wi-Fi:** use `share.command` (or `./start.sh --share`, on Windows `start.bat --share`) and scan the QR code.
+
+**Another computer:** run `.venv/bin/python webapp/make_package.py`, copy `HUMAN_AI_app.zip`, unpack it there and start it as above. Internet access for visitors elsewhere is described in [webapp/DEPLOYMENT.md](webapp/DEPLOYMENT.md).
+
+The model always chooses one of its five activities. Waving, standing or lying is not among them, although a scene without movement is reported as *No movement*.
+
+## Command line
 
 You need Python 3.11 or newer (tested with 3.14 on macOS), an internet connection and about 6 GB of free disk space.
 
@@ -79,6 +98,7 @@ reports/                 proposal, final report, verification report
 presentation/            defence slides
 scripts/                 builders for notebooks and documents
 tests/                   automated checks
+webapp/                  website: backend (FastAPI), frontend (React), launcher
 ```
 
 ## Rules that keep the comparison honest

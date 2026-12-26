@@ -62,21 +62,31 @@ def network_probabilities(cfg, run, seed, df, indices, device):
 
 
 # ---------------------------------------------------------------------------------------- inference
-def deep_input(frames, cfg, spec, device):
-    """Raw decoded frames -> network input, identical to the cached training path."""
+def clip_frame_indices(n_frames, cfg, spec) -> np.ndarray:
+    """Which frames of an ``n_frames`` long clip the network sees (as in the training cache)."""
+    c = cfg["clips"]
+    cached = np.linspace(0, n_frames - 1, c["cached_frames"]).round().astype(int)
+    return cached[temporal_indices(c["cached_frames"], spec.get("num_frames", c["num_frames"]))]
+
+
+def frames_to_tensor(selected, cfg, spec, device):
+    """The chosen BGR frames, in order -> network input of shape (1, T, 3, H, W)."""
     import cv2
     c = cfg["clips"]
     two_d = spec["model"] in ("head", "cnn_lstm")
     (h, w), crop = (c["size_2d"], c["crop_2d"]) if two_d else (c["size_3d"], c["crop_3d"])
     mean, std = (IMAGENET_MEAN, IMAGENET_STD) if two_d else (KINETICS_MEAN, KINETICS_STD)
-    cached = np.linspace(0, len(frames) - 1, c["cached_frames"]).round().astype(int)
-    keep = cached[temporal_indices(c["cached_frames"], spec.get("num_frames", c["num_frames"]))]
     y, x = (h - crop) // 2, (w - crop) // 2
-    clip = np.stack([cv2.resize(cv2.cvtColor(frames[i], cv2.COLOR_BGR2RGB), (w, h),
-                                interpolation=cv2.INTER_AREA)[y:y + crop, x:x + crop] for i in keep])
-    t = torch.from_numpy(clip).to(device).permute(0, 3, 1, 2).float() / 255
+    clip = np.stack([cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2RGB), (w, h),
+                                interpolation=cv2.INTER_AREA)[y:y + crop, x:x + crop] for f in selected])
+    t = torch.from_numpy(clip).to(device).permute(0, 3, 1, 2).contiguous().float() / 255
     m, s = (torch.tensor(v, device=device).view(1, 3, 1, 1) for v in (mean, std))
     return ((t - m) / s).unsqueeze(0)
+
+
+def deep_input(frames, cfg, spec, device):
+    """Raw decoded frames -> network input, identical to the cached training path."""
+    return frames_to_tensor([frames[i] for i in clip_frame_indices(len(frames), cfg, spec)], cfg, spec, device)
 
 
 def measure_latency(cfg, df, predictor, sync, n=30) -> dict:

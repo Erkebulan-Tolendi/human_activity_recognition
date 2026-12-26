@@ -65,11 +65,16 @@ def make_predictor(cfg, model_name):
     return predict
 
 
+def stillness_limit(cfg) -> float:
+    """Actor speed (px per 1/30 s) that 95 % of the training clips exceed."""
+    train = (load_metadata(cfg)["split"] == "train").values
+    return float(load_features(cfg).loc[train, "actor_speed_mean"].quantile(0.05))
+
+
 def motion_check(cfg):
     """Returns a function: path -> True if the clip moves less than 95 % of the training clips.
     No class means "standing still", so the prediction for such a video has no useful meaning."""
-    train = (load_metadata(cfg)["split"] == "train").values
-    limit = load_features(cfg).loc[train, "actor_speed_mean"].quantile(0.05)
+    limit = stillness_limit(cfg)
     position = BASE_NAMES.index("actor_speed_mean")
 
     def is_still(path):

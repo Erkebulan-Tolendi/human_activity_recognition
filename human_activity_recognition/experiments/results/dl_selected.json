@@ -1,0 +1,27 @@
+{
+  "CNN+LSTM (frozen)": {
+    "run": "cnn_lstm_frozen",
+    "config": "sgd_lr0.01",
+    "criterion": "grouped 5-fold CV macro-F1"
+  },
+  "CNN+LSTM (fine-tuned)": {
+    "run": "cnn_lstm_ft_last_lr1e-4",
+    "config": "cnn_lstm_ft_last_lr1e-4",
+    "criterion": "fold-0 validation macro-F1"
+  },
+  "3D CNN (small, scratch)": {
+    "run": "small3d_scratch_lr1e-4",
+    "config": "small3d_scratch_lr1e-4",
+    "criterion": "fold-0 validation macro-F1"
+  },
+  "3D CNN (R3D-18, fine-tuned)": {
+    "run": "r3d18_ft_last_lr1e-5",
+    "config": "r3d18_ft_last_lr1e-5",
+    "criterion": "fold-0 validation macro-F1"
+  },
+  "CNN+LSTM (scratch)": {
+    "run": "cnn_lstm_scratch",
+    "config": "cnn_lstm_scratch",
+    "criterion": "ablation: no transfer learning"
+  }
+}

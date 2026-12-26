@@ -13,3 +13,8 @@ experiments/results/*.log
 *.pth
 *.npy
 *.joblib
+
+# Web application. The built site (dist) is tracked, so that no Node.js is needed to start it.
+webapp/frontend/node_modules/
+webapp/.certs/
+HUMAN_AI_app.zip
